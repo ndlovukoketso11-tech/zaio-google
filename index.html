@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keep Clone</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" title="Menu">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+
+    <div class="brand">
+        <img class="gb_0c gb_ae" src="https://www.gstatic.com/images/branding/product/1x/keep_2020q4_48dp.png" aria-hidden="true" role="presentation" style="width:40px;height:40px">
+      <span class="brand-text">Keep</span>
+    </div>
+
+    <div class="search">
+      <span class="material-symbols-outlined search-ic">search</span>
+      <input id="searchInput" type="text" placeholder="Search" />
+    </div>
+
+    <!-- Feature 1: Sort Notes Dropdown - Allows users to sort notes by date or title -->
+    <div class="sort-container">
+      <select id="sortSelect" class="sort-select" title="Sort notes">
+        <option value="date-desc">Newest first</option>
+        <option value="date-asc">Oldest first</option>
+        <option value="title-asc">Title A-Z</option>
+        <option value="title-desc">Title Z-A</option>
+      </select>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" title="Refresh">
+        <span class="material-symbols-outlined">refresh</span>
+      </button>
+      <button class="icon-btn" id="viewToggleBtn" title="View">
+        <span class="material-symbols-outlined" id="viewIcon">view_agenda</span>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+      <button class="icon-btn" title="Apps">
+        <span class="material-symbols-outlined">apps</span>
+      </button>
+      <div class="avatar" title="Profile">K</div>
+    </div>
+    
+    <div class="settings-menu" id="settingsMenu">
+      <button class="settings-menu-item">Settings</button>
+      <button class="settings-menu-item">Enable dark theme</button>
+      <button class="settings-menu-item">Send feedback</button>
+      <button class="settings-menu-item">Help</button>
+      <button class="settings-menu-item">App downloads</button>
+      <button class="settings-menu-item">Keyboard shortcuts</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <button class="side-item active">
+        <span class="material-symbols-outlined">lightbulb</span>
+        <span class="side-text">Notes</span>
+      </button>
+      <button class="side-item">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="side-text">Reminders</span>
+      </button>
+      <div id="labelsContainer"></div>
+      <button class="side-item">
+        <span class="material-symbols-outlined">edit</span>
+        <span class="side-text">Edit labels</span>
+      </button>
+      <button class="side-item">
+        <span class="material-symbols-outlined">archive</span>
+        <span class="side-text">Archive</span>
+      </button>
+      <button class="side-item">
+        <span class="material-symbols-outlined">delete</span>
+        <span class="side-text">Bin</span>
+      </button>
+    </aside>
+
+    <main class="main">
+
+      <section class="composer" id="composer">
+        <div class="composer-top">
+          <input id="titleInput" class="title" type="text" placeholder="Title" />
+          <button class="icon-btn pin-btn" id="pinBtn" title="Pin">
+            <span class="material-symbols-outlined">push_pin</span>
+          </button>
+        </div>
+
+        <textarea id="contentInput" class="content" placeholder="Take a note..."></textarea>
+
+        <div class="composer-checklist" id="composerChecklist" style="display:none;">
+          <div class="checklist-items" id="checklistItems"></div>
+          <button class="add-list-item-btn" id="addListItemBtn">
+            <span class="material-symbols-outlined">add</span>
+            <span>List item</span>
+          </button>
+        </div>
+
+        <div class="reminder-display" id="reminderDisplay" style="display:none;">
+          <span class="material-symbols-outlined" style="font-size:18px; color:#1a73e8;">check_circle</span>
+          <span id="reminderText"></span>
+          <button class="remove-reminder-btn" id="removeReminderBtn" title="Remove reminder">
+            <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+          </button>
+        </div>
+
+        <div class="composer-actions">
+          <button class="icon-btn" id="composerFormatBtn" title="Format">
+            <span class="material-symbols-outlined">format_bold</span>
+          </button>
+          
+          <div class="color-wrap">
+            <button class="icon-btn" id="colorBtn" title="Background options">
+              <span class="material-symbols-outlined">palette</span>
+            </button>
+
+            <div class="colors" id="colorPanel">
+              <button class="c" data-color="#ffffff" style="background:#ffffff"></button>
+              <button class="c" data-color="#faafa8" style="background:#faafa8"></button>
+              <button class="c" data-color="#f39f76" style="background:#f39f76"></button>
+              <button class="c" data-color="#fff8b8" style="background:#fff8b8"></button>
+              <button class="c" data-color="#e2f6d3" style="background:#e2f6d3"></button>
+              <button class="c" data-color="#b4ddd3" style="background:#b4ddd3"></button>
+              <button class="c" data-color="#d4e4ed" style="background:#d4e4ed"></button>
+              <button class="c" data-color="#aeccdc" style="background:#aeccdc"></button>
+              <button class="c" data-color="#d3bfdb" style="background:#d3bfdb"></button>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="reminderBtn" title="Remind me">
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+
+          <div class="reminder-panel" id="reminderPanel">
+            <button class="reminder-option" data-preset="today">Later today</button>
+            <button class="reminder-option" data-preset="tomorrow">Tomorrow</button>
+            <button class="reminder-option" data-preset="nextweek">Next week</button>
+            <div class="reminder-custom">
+              <input type="date" id="reminderDate" />
+              <input type="time" id="reminderTime" />
+              <button class="reminder-save-btn" id="reminderSaveBtn">Save</button>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="composerCollaboratorBtn" title="Collaborator">
+            <span class="material-symbols-outlined">person_add</span>
+          </button>
+          
+          <button class="icon-btn" id="composerImageBtn" title="Add image">
+            <span class="material-symbols-outlined">image</span>
+          </button>
+          
+          <button class="icon-btn" id="composerArchiveBtn" title="Archive">
+            <span class="material-symbols-outlined">archive</span>
+          </button>
+          
+          <button class="icon-btn" id="composerMoreBtn" title="More">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+          
+          <button class="icon-btn" id="composerUndoBtn" title="Undo">
+            <span class="material-symbols-outlined">undo</span>
+          </button>
+          
+          <button class="icon-btn" id="composerRedoBtn" title="Redo">
+            <span class="material-symbols-outlined">redo</span>
+          </button>
+
+          <button class="close-btn" id="closeBtn">Close</button>
+        </div>
+      </section>
+
+      <section class="notes-area">
+        <div id="emptyState" class="empty-state" style="display:none;">
+          <span class="material-symbols-outlined empty-icon" id="emptyIcon">notifications</span>
+          <p class="empty-text" id="emptyText">Notes with upcoming reminders appear here</p>
+        </div>
+
+        <!-- Feature 2: Note Count Display - Shows the number of notes in each section -->
+        <h3 class="section-title" id="pinnedTitle" hidden>PINNED <span class="note-count" id="pinnedCount"></span></h3>
+        <div id="pinnedGrid" class="notes-grid"></div>
+
+        <h3 class="section-title" id="othersTitle" hidden>OTHERS <span class="note-count" id="othersCount"></span></h3>
+        <div id="notesGrid" class="notes-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="labelsModal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Edit labels</h2>
+        <button class="modal-close" id="closeLabelsModal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="create-label-input">
+          <input type="text" id="newLabelInput" placeholder="Create new label" />
+          <button class="create-label-btn" id="createLabelBtn">
+            <span class="material-symbols-outlined">check</span>
+          </button>
+        </div>
+        
+        <div class="labels-list" id="labelsList">
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="modal-done-btn" id="doneLabelsBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="reminderModal" style="display:none;">
+    <div class="modal-content reminder-modal">
+      <div class="modal-header">
+        <button class="modal-back" id="reminderModalBack">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h2 class="modal-title">Select date and time</h2>
+        <button class="modal-more" id="reminderModalMore">
+          <span class="material-symbols-outlined">more_vert</span>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="reminder-input-group">
+          <label>Date</label>
+          <div class="reminder-input-wrapper">
+            <input type="date" id="noteReminderDate" />
+            <span id="noteReminderDateDisplay" class="reminder-date-display"></span>
+            <span class="material-symbols-outlined">arrow_drop_down</span>
+          </div>
+        </div>
+        
+        <div class="reminder-input-group">
+          <label>Time</label>
+          <div class="reminder-input-wrapper">
+            <input type="time" id="noteReminderTime" />
+            <span id="noteReminderTimeDisplay" class="reminder-time-display"></span>
+            <span class="material-symbols-outlined">arrow_drop_down</span>
+          </div>
+        </div>
+        
+        <div class="reminder-input-group">
+          <label>Repeat</label>
+          <div class="reminder-input-wrapper">
+            <select id="noteReminderRepeat">
+              <option value="none">Doesn't repeat</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+            <span id="noteReminderRepeatDisplay" class="reminder-repeat-display"></span>
+            <span class="material-symbols-outlined">arrow_drop_down</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="modal-save-btn" id="saveNoteReminderBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="noteEditorModal" style="display:none;">
+    <div class="modal-content note-editor-modal">
+      <div class="note-editor-header">
+        <input type="text" id="editorTitle" class="editor-title" placeholder="Title" />
+        <button class="icon-btn pin-btn" id="editorPinBtn" title="Pin">
+          <span class="material-symbols-outlined">push_pin</span>
+        </button>
+      </div>
+      
+      <textarea id="editorContent" class="editor-content" placeholder="Take a note..."></textarea>
+
+      <div class="editor-checklist" id="editorChecklist" style="display:none;">
+        <div class="checklist-items" id="editorChecklistItems"></div>
+        <button class="add-list-item-btn" id="editorAddListItemBtn">
+          <span class="material-symbols-outlined">add</span>
+          <span>List item</span>
+        </button>
+      </div>
+      
+      <div class="editor-reminder-display" id="editorReminderDisplay" style="display:none;">
+        <span class="material-symbols-outlined" style="font-size:18px; color:#1a73e8;">check_circle</span>
+        <span id="editorReminderText"></span>
+        <button class="remove-reminder-btn" id="editorRemoveReminderBtn" title="Remove reminder">
+          <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+        </button>
+      </div>
+      
+      <div class="editor-meta" id="editorMeta" style="display:none;">
+        <div class="editor-reminder-info" id="editorReminderInfo"></div>
+        <div class="editor-edited-info" id="editorEditedInfo"></div>
+      </div>
+      
+      <div class="editor-actions">
+        <button class="icon-btn" id="editorFormatBtn" title="Format">
+          <span class="material-symbols-outlined">format_bold</span>
+        </button>
+        <div class="color-wrap">
+          <button class="icon-btn" id="editorColorBtn" title="Background options">
+            <span class="material-symbols-outlined">palette</span>
+          </button>
+          <div class="colors" id="editorColorPanel">
+            <button class="c" data-color="#ffffff" style="background:#ffffff"></button>
+            <button class="c" data-color="#faafa8" style="background:#faafa8"></button>
+            <button class="c" data-color="#f39f76" style="background:#f39f76"></button>
+            <button class="c" data-color="#fff8b8" style="background:#fff8b8"></button>
+            <button class="c" data-color="#e2f6d3" style="background:#e2f6d3"></button>
+            <button class="c" data-color="#b4ddd3" style="background:#b4ddd3"></button>
+            <button class="c" data-color="#d4e4ed" style="background:#d4e4ed"></button>
+            <button class="c" data-color="#aeccdc" style="background:#aeccdc"></button>
+            <button class="c" data-color="#d3bfdb" style="background:#d3bfdb"></button>
+          </div>
+        </div>
+        <button class="icon-btn" id="editorReminderBtn" title="Remind me">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button class="icon-btn" id="editorCollaboratorBtn" title="Collaborator">
+          <span class="material-symbols-outlined">person_add</span>
+        </button>
+        <button class="icon-btn" id="editorImageBtn" title="Add image">
+          <span class="material-symbols-outlined">image</span>
+        </button>
+        <button class="icon-btn" id="editorArchiveBtn" title="Archive">
+          <span class="material-symbols-outlined">archive</span>
+        </button>
+        <button class="icon-btn" id="editorMoreBtn" title="More">
+          <span class="material-symbols-outlined">more_vert</span>
+        </button>
+        <button class="icon-btn" id="editorUndoBtn" title="Undo">
+          <span class="material-symbols-outlined">undo</span>
+        </button>
+        <button class="icon-btn" id="editorRedoBtn" title="Redo">
+          <span class="material-symbols-outlined">redo</span>
+        </button>
+        <button class="close-btn" id="editorCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
